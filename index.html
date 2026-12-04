@@ -3,431 +3,422 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MECH LAB — Калькулятор мехмода</title>
+  <title>MECH LAB</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background-color: #0b1120; color: #e2e8f0; display: flex; justify-content: center; padding: 20px 14px; min-height: 100vh; }
-    .container { width: 100%; max-width: 500px; background-color: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 22px; }
-    h1 { font-size: 20px; font-weight: 700; color: #38bdf8; letter-spacing: 0.5px; margin-bottom: 4px; }
-    .subtitle { font-size: 13px; color: #64748b; margin-bottom: 18px; }
-    .form-group { margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 5px; }
-    .select-wrap { position: relative; }
-    select, input[type="number"] { width: 100%; background-color: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 9px 11px; color: #f8fafc; font-size: 14px; outline: none; }
-    select { -webkit-appearance: none; appearance: none; padding-right: 32px; cursor: pointer; }
-    select:focus, input[type="number"]:focus { border-color: #38bdf8; }
-    .arrow { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #38bdf8; font-size: 11px; }
-    .specs-hint { font-size: 11px; color: #64748b; margin-top: 4px; }
-    details.coil-box { background-color: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; margin-bottom: 14px; }
-    details.coil-box summary { list-style: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 13px; font-weight: 600; color: #38bdf8; user-select: none; }
-    details.coil-box summary::-webkit-details-marker { display: none; }
-    details.coil-box summary::after { content: "Открыть ▼"; font-size: 12px; font-weight: 400; color: #64748b; }
-    details.coil-box[open] summary::after { content: "Скрыть ▲"; }
-    .coil-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid #1e293b; }
-    .coil-preview { display: flex; justify-content: space-between; align-items: center; background-color: #111827; border: 1px solid #1e293b; border-radius: 6px; padding: 8px 12px; margin-top: 10px; }
-    .coil-preview div { font-size: 13px; color: #94a3b8; }
-    .coil-preview strong { color: #38bdf8; font-size: 15px; }
-    .btn-apply { background-color: #0284c7; color: #fff; border: none; border-radius: 6px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .alert { display: none; background-color: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; color: #fca5a5; padding: 11px; border-radius: 8px; font-size: 13px; line-height: 1.4; margin-bottom: 14px; }
-    .alert.warning { background-color: rgba(245, 158, 11, 0.12); border-color: #f59e0b; color: #fcd34d; }
-    .alert strong { display: block; margin-bottom: 3px; font-size: 13px; }
-    .results { background-color: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 14px; margin-top: 16px; }
-    .main-power { text-align: center; padding-bottom: 12px; border-bottom: 1px solid #1e293b; margin-bottom: 10px; }
-    .main-power span { display: block; font-size: 11px; color: #64748b; text-transform: uppercase; }
-    .main-power strong { font-size: 32px; color: #38bdf8; }
-    .main-power small { display: block; font-size: 11px; color: #94a3b8; margin-top: 2px; }
-    .row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid rgba(30, 41, 59, 0.5); }
-    .row:last-child { border-bottom: none; }
-    .row span:first-child { color: #94a3b8; }
-    .row span:last-child { font-weight: 600; color: #f1f5f9; }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    body{background:#0b1120;color:#e2e8f0;display:flex;justify-content:center;padding:18px 12px;min-height:100vh}
+    .box{width:100%;max-width:500px;background:#111827;border:1px solid #1e293b;border-radius:12px;padding:20px}
+    h1{font-size:20px;color:#38bdf8;margin-bottom:2px}
+    .sub{font-size:12px;color:#64748b;margin-bottom:16px}
+    .fg{margin-bottom:12px}
+    .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    label{display:block;font-size:12px;color:#94a3b8;margin-bottom:4px}
+    .sw{position:relative}
+    select,input{width:100%;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:8px 10px;color:#f8fafc;font-size:14px;outline:none}
+    select{-webkit-appearance:none;appearance:none;padding-right:30px;cursor:pointer}
+    select:focus,input:focus{border-color:#38bdf8}
+    .ar{position:absolute;right:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:#38bdf8;font-size:11px}
+    .hint{font-size:11px;color:#64748b;margin-top:4px}
+    details.coil{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+    details.coil summary{list-style:none;display:flex;justify-content:space-between;cursor:pointer;font-size:13px;font-weight:600;color:#38bdf8}
+    details.coil summary::-webkit-details-marker{display:none}
+    details.coil summary::after{content:"Открыть ▼";font-size:11px;color:#64748b}
+    details.coil[open] summary::after{content:"Скрыть ▲"}
+    .coil-in{margin-top:10px;padding-top:10px;border-top:1px solid #1e293b}
+    .apply-bar{display:flex;justify-content:space-between;align-items:center;background:#111827;border:1px solid #1e293b;border-radius:6px;padding:8px 10px;margin-top:8px}
+    .apply-bar strong{color:#38bdf8;font-size:15px}
+    .btn{background:#0284c7;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer}
+    .alert{display:none;background:rgba(239,68,68,.14);border:1px solid #ef4444;color:#fca5a5;padding:10px;border-radius:8px;font-size:12px;line-height:1.4;margin-bottom:12px}
+    .alert.warn{background:rgba(245,158,11,.14);border-color:#f59e0b;color:#fcd34d}
+    .res{background:#0f172a;border:1px solid #1e293b;border-radius:8px;padding:14px;margin-top:14px}
+    .main-p{text-align:center;padding-bottom:10px;border-bottom:1px solid #1e293b;margin-bottom:8px}
+    .main-p span{display:block;font-size:11px;color:#64748b;text-transform:uppercase}
+    .main-p strong{font-size:32px;color:#38bdf8}
+    .main-p small{display:block;font-size:11px;color:#94a3b8;margin-top:2px}
+    .row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(30,41,59,.5)}
+    .row:last-child{border:none}
+    .row span:first-child{color:#94a3b8}
+    .row span:last-child{font-weight:600;color:#f1f5f9}
   </style>
 </head>
 <body>
-<div class="container">
+<div class="box">
   <h1>MECH LAB</h1>
-  <div class="subtitle">Расчет мощности, просадок, КПД и намоток</div>
+  <div class="sub">Мощность, просадки, КПД, затяжки и калькулятор намоток</div>
 
-  <div class="grid-2 form-group">
+  <div class="g2 fg">
     <div>
-      <label for="voltage">Заряд АКБ (В)</label>
-      <div class="select-wrap">
-        <select id="voltage">
-          <option value="4.20" selected>4.20 В (100%)</option>
-          <option value="4.15">4.15 В (95%)</option>
-          <option value="4.10">4.10 В (90%)</option>
-          <option value="4.00">4.00 В (80%)</option>
-          <option value="3.90">3.90 В (65%)</option>
-          <option value="3.80">3.80 В (50%)</option>
-          <option value="3.70">3.70 В (35%)</option>
-          <option value="3.60">3.60 В (20%)</option>
-          <option value="3.50">3.50 В (10%)</option>
-          <option value="3.40">3.40 В (разряд)</option>
-        </select>
-        <span class="arrow">▼</span>
-      </div>
+      <label for="voltage">Заряд АКБ</label>
+      <div class="sw"><select id="voltage">
+        <option value="4.20" selected>4.20 В (100%)</option>
+        <option value="4.10">4.10 В (90%)</option>
+        <option value="4.00">4.00 В (80%)</option>
+        <option value="3.90">3.90 В (65%)</option>
+        <option value="3.80">3.80 В (50%)</option>
+        <option value="3.70">3.70 В (35%)</option>
+        <option value="3.60">3.60 В (20%)</option>
+        <option value="3.50">3.50 В (10%)</option>
+        <option value="3.40">3.40 В (разряд)</option>
+      </select><span class="ar">▼</span></div>
     </div>
     <div>
       <label for="contacts">Состояние контактов</label>
-      <div class="select-wrap">
-        <select id="contacts">
-          <option value="0" selected>Свежепочищенный (+0 мОм)</option>
-          <option value="0.0025">Повседневный нагар (+2.5 мОм)</option>
-          <option value="0.0060">Давно не чистил (+6.0 мОм)</option>
-        </select>
-        <span class="arrow">▼</span>
-      </div>
+      <div class="sw"><select id="contacts">
+        <option value="0" selected>Чистые (+0 мОм)</option>
+        <option value="0.0025">Нагар (+2.5 мОм)</option>
+        <option value="0.0060">Сильный нагар (+6.0 мОм)</option>
+      </select><span class="ar">▼</span></div>
     </div>
   </div>
 
-  <div class="grid-2 form-group">
+  <div class="g2 fg">
     <div>
-      <label for="mech">Модель мехмода</label>
-      <div class="select-wrap">
-        <select id="mech">
-          <option value="bane" selected>Bane (21700)</option>
-          <option value="elthunder">El thunder (21700)</option>
-          <option value="vindicator">Kennedy Vindicator (21700)</option>
-          <option value="purge">Purge B2B (21700)</option>
-          <option value="broadside">Broadside Admiral (21700)</option>
-          <option value="rcm">RCM Shuttle (21700)</option>
-          <option value="getlow">GetLowMods v1 (18650)</option>
-          <option value="subzero">Subzero X (18650)</option>
-          <option value="goon">Goon (18650)</option>
-          <option value="vgod">VGOD (18650)</option>
-        </select>
-        <span class="arrow">▼</span>
-      </div>
+      <label for="mech">Мехмод</label>
+      <div class="sw"><select id="mech">
+        <option value="bane" selected>Bane (21700)</option>
+        <option value="elthunder">El thunder (21700)</option>
+        <option value="vindicator">Kennedy Vindicator (21700)</option>
+        <option value="purge">Purge B2B (21700)</option>
+        <option value="broadside">Broadside Admiral (21700)</option>
+        <option value="rcm">RCM Shuttle (21700)</option>
+        <option value="getlow">GetLowMods v1 (18650)</option>
+        <option value="subzero">Subzero X (18650)</option>
+        <option value="goon">Goon (18650)</option>
+        <option value="vgod">VGOD (18650)</option>
+      </select><span class="ar">▼</span></div>
     </div>
     <div>
-      <label for="tubeMaterial">Материал трубы</label>
-      <div class="select-wrap">
-        <select id="tubeMaterial">
-          <option value="0" selected>Медь (+0 мОм)</option>
-          <option value="0.0012">Латунь (+1.2 мОм)</option>
-          <option value="0.0035">Сталь / Алюминий (+3.5 мОм)</option>
-        </select>
-        <span class="arrow">▼</span>
-      </div>
+      <label for="tube">Материал трубы</label>
+      <div class="sw"><select id="tube">
+        <option value="0" selected>Медь (+0 мОм)</option>
+        <option value="0.0012">Латунь (+1.2 мОм)</option>
+        <option value="0.0035">Сталь / Алюм. (+3.5 мОм)</option>
+      </select><span class="ar">▼</span></div>
     </div>
   </div>
-  <div class="specs-hint" id="mechHint" style="margin-top:-10px; margin-bottom:14px;"></div>
+  <div class="hint fg" id="mechHint"></div>
 
-  <div class="form-group">
-    <label for="battery">Модель АКБ (по даташиту)</label>
-    <div class="select-wrap">
-      <select id="battery">
-        <option value="eve50pl" selected>EVE 50PL Tabless (21700)</option>
-        <option value="jp30">Ampace JP30 Tabless (21700)</option>
-        <option value="p45b">Molicel P45B (21700)</option>
-        <option value="s30t">Samsung 30T (21700)</option>
-        <option value="s40t">Samsung 40T (21700)</option>
-      </select>
-      <span class="arrow">▼</span>
-    </div>
-    <div class="specs-hint" id="batteryHint"></div>
+  <div class="fg">
+    <label for="battery">Модель АКБ (даташит)</label>
+    <div class="sw"><select id="battery"></select><span class="ar">▼</span></div>
+    <div class="hint" id="batHint"></div>
   </div>
 
-  <details class="coil-box">
-    <summary>⚙ Калькулятор намотки (Alien / Fused / Mono)</summary>
-    <div class="coil-body">
-      <div class="grid-2 form-group">
+  <details class="coil">
+    <summary>⚙ Калькулятор намотки (Framed Staple / Alien / Fused)</summary>
+    <div class="coil-in">
+      <div class="g2 fg">
+        <div>
+          <label for="coilStyle">Тип намотки</label>
+          <div class="sw"><select id="coilStyle">
+            <option value="fused">Fused / Alien</option>
+            <option value="staple" selected>Framed Staple</option>
+            <option value="mono">Моно / Параллель</option>
+          </select><span class="ar">▼</span></div>
+        </div>
         <div>
           <label for="coilCount">Кол-во спиралей</label>
-          <div class="select-wrap">
-            <select id="coilCount">
-              <option value="2" selected>2 спирали (Dual)</option>
-              <option value="1">1 спираль (Single)</option>
-            </select>
-            <span class="arrow">▼</span>
-          </div>
-        </div>
-        <div>
-          <label for="wireMat">Материал жил и оплётки</label>
-          <div class="select-wrap">
-            <select id="wireMat">
-              <option value="ni80" selected>Нихром 80 (Ni80)</option>
-              <option value="ka1">Кантал А1 (KA1)</option>
-              <option value="ss316">Нержавейка (SS316L)</option>
-            </select>
-            <span class="arrow">▼</span>
-          </div>
+          <div class="sw"><select id="coilCount">
+            <option value="2" selected>2 спирали (Dual)</option>
+            <option value="1">1 спираль (Single)</option>
+          </select><span class="ar">▼</span></div>
         </div>
       </div>
 
-      <div class="grid-2 form-group">
+      <div class="g2 fg">
         <div>
-          <label for="coreCount">Кол-во жил (сердечник)</label>
-          <div class="select-wrap">
-            <select id="coreCount">
-              <option value="1">1 жила (Моно / Clapton)</option>
-              <option value="2">2 жилы (Fused 2x)</option>
-              <option value="3" selected>3 жилы (Alien / Fused 3x)</option>
-              <option value="4">4 жилы (Fused 4x)</option>
-            </select>
-            <span class="arrow">▼</span>
-          </div>
+          <label for="coreMat">Материал жил / рибонов</label>
+          <div class="sw"><select id="coreMat">
+            <option value="ni80" selected>Нихром 80 (Ni80)</option>
+            <option value="ka1">Кантал А1 (KA1)</option>
+            <option value="ss316">Нерж. (SS316L)</option>
+          </select><span class="ar">▼</span></div>
+        </div>
+        <div>
+          <label for="wrapMat">Материал оплётки</label>
+          <div class="sw"><select id="wrapMat">
+            <option value="ni80" selected>Нихром 80 (Ni80)</option>
+            <option value="ka1">Кантал А1 (KA1)</option>
+            <option value="ss316">Нерж. (SS316L)</option>
+          </select><span class="ar">▼</span></div>
+        </div>
+      </div>
+
+      <div class="g2 fg">
+        <div>
+          <label for="coreCount">Кол-во жил (рамок)</label>
+          <div class="sw"><select id="coreCount">
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select><span class="ar">▼</span></div>
         </div>
         <div>
           <label for="coreDiam">Диаметр жилы (мм)</label>
-          <div class="select-wrap">
-            <select id="coreDiam">
-              <option value="0.20">0.20 мм (32G)</option>
-              <option value="0.25">0.25 мм (30G)</option>
-              <option value="0.30">0.30 мм (28.5G)</option>
-              <option value="0.32">0.32 мм (28G)</option>
-              <option value="0.36" selected>0.36 мм (27G)</option>
-              <option value="0.40">0.40 мм (26G)</option>
-              <option value="0.50">0.50 мм (24G)</option>
-            </select>
-            <span class="arrow">▼</span>
-          </div>
+          <div class="sw"><select id="coreDiam">
+            <option value="0.20">0.20 мм</option>
+            <option value="0.25">0.25 мм</option>
+            <option value="0.30">0.30 мм</option>
+            <option value="0.32" selected>0.32 мм</option>
+            <option value="0.36">0.36 мм</option>
+            <option value="0.40">0.40 мм</option>
+          </select><span class="ar">▼</span></div>
         </div>
       </div>
 
-      <div class="grid-2 form-group">
+      <div class="g2 fg" id="stapleFields">
         <div>
-          <label for="wrapDiam">Оплётка (мм, от 0.06)</label>
-          <div class="select-wrap">
-            <select id="wrapDiam">
-              <option value="0">Без оплётки (Моно)</option>
-              <option value="0.06">0.06 мм (42G)</option>
-              <option value="0.08" selected>0.08 мм (40G)</option>
-              <option value="0.10">0.10 мм (38G)</option>
-              <option value="0.12">0.12 мм (36G)</option>
-              <option value="0.15">0.15 мм (34G)</option>
-            </select>
-            <span class="arrow">▼</span>
-          </div>
+          <label for="ribbonCount">Кол-во рибонов (1–12)</label>
+          <div class="sw"><select id="ribbonCount">
+            <option value="1">1 рибон</option>
+            <option value="2">2 рибона</option>
+            <option value="3">3 рибона</option>
+            <option value="4" selected>4 рибона</option>
+            <option value="5">5 рибонов</option>
+            <option value="6">6 рибонов</option>
+            <option value="7">7 рибонов</option>
+            <option value="8">8 рибонов</option>
+            <option value="9">9 рибонов</option>
+            <option value="10">10 рибонов</option>
+            <option value="11">11 рибонов</option>
+            <option value="12">12 рибонов</option>
+          </select><span class="ar">▼</span></div>
         </div>
         <div>
-          <label for="innerDiam">Оправа (мм)</label>
-          <div class="select-wrap">
-            <select id="innerDiam">
-              <option value="2.0">2.0 мм</option>
-              <option value="2.5">2.5 мм</option>
-              <option value="3.0" selected>3.0 мм</option>
-              <option value="3.5">3.5 мм</option>
-            </select>
-            <span class="arrow">▼</span>
-          </div>
+          <label for="ribbonSize">Размер рибона (мм)</label>
+          <div class="sw"><select id="ribbonSize">
+            <option value="0.04">0,4 × 0,1 мм</option>
+            <option value="0.03" selected>0,3 × 0,1 мм</option>
+          </select><span class="ar">▼</span></div>
         </div>
       </div>
 
-      <div class="form-group">
-        <label for="wraps">Количество витков</label>
-        <div class="select-wrap">
-          <select id="wraps">
-            <option value="4">4 витка</option>
-            <option value="4.5">4.5 витка</option>
-            <option value="5" selected>5 витков</option>
-            <option value="5.5">5.5 витков</option>
-            <option value="6">6 витков</option>
-            <option value="6.5">6.5 витков</option>
-            <option value="7">7 витков</option>
-          </select>
-          <span class="arrow">▼</span>
+      <div class="g2 fg">
+        <div>
+          <label for="wrapType">Оплётка (от 0.06 мм)</label>
+          <div class="sw"><select id="wrapType">
+            <option value="0">Без оплётки</option>
+            <option value="0.06">0.06 мм (Clapton / Alien)</option>
+            <option value="0.08" selected>0.08 мм (Clapton / Alien)</option>
+            <option value="0.10">0.10 мм (Clapton / Alien)</option>
+            <option value="0.12">0.12 мм (Clapton / Alien)</option>
+            <option value="0.15">0.15 мм (Clapton / Alien)</option>
+          </select><span class="ar">▼</span></div>
+        </div>
+        <div>
+          <label for="innerDiam">Оправа (2.5–4 мм)</label>
+          <div class="sw"><select id="innerDiam">
+            <option value="2.5">2.5 мм</option>
+            <option value="3.0" selected>3.0 мм</option>
+            <option value="3.5">3.5 мм</option>
+            <option value="4.0">4.0 мм</option>
+          </select><span class="ar">▼</span></div>
         </div>
       </div>
 
-      <div class="coil-preview">
-        <div>Расчетный сопрот: <strong id="calcCoilRes">0.085 Ом</strong></div>
-        <button type="button" class="btn-apply" id="applyCoilBtn">Подставить</button>
+      <div class="fg">
+        <label for="wraps">Витки</label>
+        <div class="sw"><select id="wraps">
+          <option value="4">4</option>
+          <option value="4.5">4.5</option>
+          <option value="5" selected>5</option>
+          <option value="5.5">5.5</option>
+          <option value="6">6</option>
+          <option value="6.5">6.5</option>
+        </select><span class="ar">▼</span></div>
+      </div>
+
+      <div class="apply-bar">
+        <div>Намотка: <strong id="coilResOut">0.080 Ом</strong></div>
+        <button type="button" class="btn" id="applyBtn">Подставить</button>
       </div>
     </div>
   </details>
 
-  <div class="grid-2 form-group">
+  <div class="g2 fg">
     <div>
-      <label for="resistance">Сопротивление намотки (Ом)</label>
-      <input type="number" id="resistance" value="0.08" min="0.01" max="3.00" step="0.005">
+      <label for="res">Сопротивление (Ом)</label>
+      <input type="number" id="res" value="0.08" min="0.01" max="3.00" step="0.005">
     </div>
     <div>
-      <label for="heatDrift">Нагрев спирали (ТКС)</label>
-      <div class="select-wrap">
-        <select id="heatDrift">
-          <option value="1" selected>Ni80 / KA1 (стабильно)</option>
-          <option value="1.18">SS316L (+18% в затяжке)</option>
-        </select>
-        <span class="arrow">▼</span>
-      </div>
+      <label for="puffSec">Длина затяжки (сек)</label>
+      <div class="sw"><select id="puffSec">
+        <option value="2">2 сек</option>
+        <option value="3" selected>3 сек</option>
+        <option value="4">4 сек</option>
+        <option value="5">5 сек</option>
+      </select><span class="ar">▼</span></div>
     </div>
   </div>
 
-  <div class="alert" id="alertBox"></div>
+  <div class="alert" id="alert"></div>
 
-  <div class="results">
-    <div class="main-power">
-      <span>Реальная мощность на спиралях</span>
-      <strong id="outPower">0.0 Вт</strong>
-      <small id="outHotPower"></small>
+  <div class="res">
+    <div class="main-p">
+      <span>Мощность на спиралях</span>
+      <strong id="outP">0.0 Вт</strong>
+      <small id="outSub"></small>
     </div>
-    <div class="row"><span>КПД сетапа (Efficiency):</span><span id="outEfficiency">0.0 %</span></div>
-    <div class="row"><span>Ток в цепи (на старте):</span><span id="outCurrent">0.0 А</span></div>
-    <div class="row"><span>Вольтаж на спиралях (под нагрузкой):</span><span id="outLoadVolt">0.00 В</span></div>
-    <div class="row"><span>Общая просадка:</span><span id="outTotalSag">0.00 В</span></div>
-    <div class="row"><span>Просадка на АКБ:</span><span id="outBatSag">0.00 В</span></div>
-    <div class="row"><span>Просадка на мехмоде (труба + нагар):</span><span id="outMechSag">0.00 В</span></div>
-    <div class="row"><span>Мин. сопрот (импульс АКБ):</span><span id="outMinPulse">0.000 Ом</span></div>
-    <div class="row"><span>Мин. сопрот (постоянный CDR):</span><span id="outMinCdr">0.000 Ом</span></div>
+    <div class="row"><span>КПД сетапа:</span><span id="outEff">0.0 %</span></div>
+    <div class="row"><span>Ток в цепи:</span><span id="outI">0.0 А</span></div>
+    <div class="row"><span>Вольтаж под нагрузкой:</span><span id="outV">0.00 В</span></div>
+    <div class="row"><span>Общая просадка:</span><span id="outSag">0.00 В</span></div>
+    <div class="row"><span>Просадка АКБ / Мех:</span><span id="outSplit">0.00 / 0.00 В</span></div>
+    <div class="row"><span>Затяжек до 3.40 В (примерно):</span><span id="outPuffs">0</span></div>
+    <div class="row"><span>Мин. сопрот (Импульс / CDR):</span><span id="outMin">0.000 / 0.000 Ом</span></div>
   </div>
-    </div>
-    <script>
+  </div>
+  <script>
 document.addEventListener("DOMContentLoaded", function () {
-  const BATTERIES = {
-    eve50pl: { name: "EVE 50PL Tabless", size: "21700", ir: 0.0025, cdr: 50, pulse: 180 },
-    jp30:    { name: "Ampace JP30 Tabless", size: "21700", ir: 0.0040, cdr: 36, pulse: 140 },
-    p45b:    { name: "Molicel P45B", size: "21700", ir: 0.0055, cdr: 45, pulse: 95 },
-    s30t:    { name: "Samsung 30T", size: "21700", ir: 0.0070, cdr: 35, pulse: 80 },
-    s40t:    { name: "Samsung 40T", size: "21700", ir: 0.0095, cdr: 30, pulse: 65 },
-    p30b:    { name: "Molicel P30B", size: "18650", ir: 0.0085, cdr: 30, pulse: 52 },
-    s20s:    { name: "Samsung 20S", size: "18650", ir: 0.0080, cdr: 30, pulse: 55 },
-    vtc5a:   { name: "Sony / Murata VTC5A", size: "18650", ir: 0.0125, cdr: 25, pulse: 45 },
-    vtc6:    { name: "Sony / Murata VTC6", size: "18650", ir: 0.0145, cdr: 15, pulse: 30 }
+  const BATS = {
+    eve50pl: { name: "EVE 50PL Tabless", size: "21700", ir: 0.0025, cdr: 50, pulse: 180, mah: 5000 },
+    jp50:    { name: "Ampace JP50 Tabless", size: "21700", ir: 0.0040, cdr: 40, pulse: 180, mah: 5000, note: "60A с термоотсечкой 80°C" },
+    p50b:    { name: "Molicel P50B", size: "21700", ir: 0.0065, cdr: 60, pulse: 120, mah: 5000 },
+    p45b:    { name: "Molicel P45B", size: "21700", ir: 0.0055, cdr: 45, pulse: 95,  mah: 4500 },
+    s30t:    { name: "Samsung 30T", size: "21700", ir: 0.0070, cdr: 35, pulse: 80,  mah: 3000 },
+    s40t:    { name: "Samsung 40T", size: "21700", ir: 0.0095, cdr: 30, pulse: 65,  mah: 4000 },
+    eve30pl: { name: "EVE 30PL Tabless", size: "18650", ir: 0.0035, cdr: 60, pulse: 110, mah: 3000 },
+    jp30:    { name: "Ampace JP30 Tabless", size: "18650", ir: 0.0040, cdr: 36, pulse: 140, mah: 3000 },
+    p30b:    { name: "Molicel P30B", size: "18650", ir: 0.0085, cdr: 30, pulse: 52,  mah: 3000 },
+    s20s:    { name: "Samsung 20S", size: "18650", ir: 0.0080, cdr: 30, pulse: 55,  mah: 2000 },
+    vtc5a:   { name: "Sony / Murata VTC5A", size: "18650", ir: 0.0125, cdr: 25, pulse: 45, mah: 2500 },
+    vtc6:    { name: "Sony / Murata VTC6", size: "18650", ir: 0.0145, cdr: 15, pulse: 30, mah: 3000 }
   };
+
   const MECHS = {
-    bane:       { name: "Bane",               size: "21700", ir: 0.0045 },
-    elthunder:  { name: "El thunder",         size: "21700", ir: 0.0040 },
+    bane:       { name: "Bane", size: "21700", ir: 0.0045 },
+    elthunder:  { name: "El thunder", size: "21700", ir: 0.0040 },
     vindicator: { name: "Kennedy Vindicator", size: "21700", ir: 0.0038 },
-    purge:      { name: "Purge B2B",          size: "21700", ir: 0.0042 },
-    broadside:  { name: "Broadside Admiral",  size: "21700", ir: 0.0048 },
-    rcm:        { name: "RCM Shuttle",        size: "21700", ir: 0.0041 },
-    getlow:     { name: "GetLowMods v1",      size: "18650", ir: 0.0035 },
-    subzero:    { name: "Subzero X",          size: "18650", ir: 0.0043 },
-    goon:       { name: "Goon",               size: "18650", ir: 0.0050 },
-    vgod:       { name: "VGOD",               size: "18650", ir: 0.0055 }
+    purge:      { name: "Purge B2B", size: "21700", ir: 0.0042 },
+    broadside:  { name: "Broadside Admiral", size: "21700", ir: 0.0048 },
+    rcm:        { name: "RCM Shuttle", size: "21700", ir: 0.0041 },
+    getlow:     { name: "GetLowMods v1", size: "18650", ir: 0.0035 },
+    subzero:    { name: "Subzero X", size: "18650", ir: 0.0043 },
+    goon:       { name: "Goon", size: "18650", ir: 0.0050 },
+    vgod:       { name: "VGOD", size: "18650", ir: 0.0055 }
   };
-  const WIRE_RESISTIVITY = { ni80: 1.09, ka1: 1.45, ss316: 0.75 };
 
-  const elVoltage = document.getElementById("voltage");
-  const elContacts = document.getElementById("contacts");
-  const elMech = document.getElementById("mech");
-  const elTubeMat = document.getElementById("tubeMaterial");
-  const elBattery = document.getElementById("battery");
-  const elResistance = document.getElementById("resistance");
-  const elHeatDrift = document.getElementById("heatDrift");
-  const alertBox = document.getElementById("alertBox");
+  const RHO = { ni80: 1.09, ka1: 1.45, ss316: 0.75 };
+  let calcR = 0.08;
 
-  const elCoilCount = document.getElementById("coilCount");
-  const elWireMat = document.getElementById("wireMat");
-  const elCoreCount = document.getElementById("coreCount");
-  const elCoreDiam = document.getElementById("coreDiam");
-  const elWrapDiam = document.getElementById("wrapDiam");
-  const elInnerDiam = document.getElementById("innerDiam");
-  const elWraps = document.getElementById("wraps");
-  const calcCoilResEl = document.getElementById("calcCoilRes");
-  const applyCoilBtn = document.getElementById("applyCoilBtn");
+  const $ = id => document.getElementById(id);
 
-  let calculatedCoilResistance = 0.08;
+  function calcCoil() {
+    const style = $("coilStyle").value;
+    const coils = +$("coilCount").value;
+    const rhoCore = RHO[$("coreMat").value];
+    const rhoWrap = RHO[$("wrapMat").value];
+    const cores = +$("coreCount").value;
+    const dCore = +$("coreDiam").value;
+    const dWrap = style === "mono" ? 0 : +$("wrapType").value;
+    const dInner = +$("innerDiam").value;
+    const wraps = +$("wraps").value;
 
-  function calculateCoil() {
-    const coils = parseInt(elCoilCount.value, 10);
-    const rho = WIRE_RESISTIVITY[elWireMat.value];
-    const cores = parseInt(elCoreCount.value, 10);
-    const dCore = parseFloat(elCoreDiam.value);
-    const dWrap = parseFloat(elWrapDiam.value);
-    const dInner = parseFloat(elInnerDiam.value);
-    const wraps = parseFloat(elWraps.value);
+    const ribbons = style === "staple" ? +$("ribbonCount").value : 0;
+    const ribbonArea = style === "staple" ? +$("ribbonSize").value : 0;
 
-    const meanDiam = dInner + dCore + (dWrap * 2);
-    const lengthPerCoilM = ((Math.PI * meanDiam * wraps) + 9.0) / 1000;
-    const totalCoreArea = Math.PI * Math.pow(dCore / 2, 2) * cores;
-    let resSingleCoil = (rho * lengthPerCoilM) / totalCoreArea;
+    $("stapleFields").style.display = style === "staple" ? "grid" : "none";
 
+    const stackThick = dCore + (ribbons > 0 ? 0.10 : 0) + (dWrap * 2);
+    const lenM = ((Math.PI * (dInner + stackThick) * wraps) + 9) / 1000;
+
+    const areaCores = Math.PI * Math.pow(dCore / 2, 2) * cores;
+    const areaRibbons = ribbonArea * ribbons;
+    const rCorePart = (rhoCore * lenM) / Math.max(0.001, areaCores + areaRibbons);
+
+    let rSingle = rCorePart;
     if (dWrap > 0) {
-      resSingleCoil *= (1 - Math.min(0.10, (dWrap / dCore) * 0.14));
+      const wrapTurns = wraps * (Math.PI * (dInner + stackThick) / Math.max(0.06, dWrap)) * 0.65;
+      const wrapLenM = (wrapTurns * Math.PI * dWrap) / 1000;
+      const wrapArea = Math.PI * Math.pow(dWrap / 2, 2);
+      const rWrapPart = (rhoWrap * wrapLenM) / Math.max(0.0001, wrapArea);
+      rSingle = (rCorePart * rWrapPart) / (rCorePart + rWrapPart);
     }
 
-    calculatedCoilResistance = resSingleCoil / coils;
-    calcCoilResEl.textContent = calculatedCoilResistance.toFixed(3) + " Ом";
+    calcR = rSingle / coils;
+    $("coilResOut").textContent = calcR.toFixed(3) + " Ом";
   }
 
-  applyCoilBtn.addEventListener("click", function () {
-    elResistance.value = calculatedCoilResistance.toFixed(3);
-    elHeatDrift.value = (elWireMat.value === "ss316") ? "1.18" : "1";
-    calculate();
-  });
-
-  [elCoilCount, elWireMat, elCoreCount, elCoreDiam, elWrapDiam, elInnerDiam, elWraps].forEach(function (el) {
-    el.addEventListener("change", calculateCoil);
-  });
-
-  function updateBatteryOptions() {
-    const mech = MECHS[elMech.value];
-    const prev = elBattery.value;
-    elBattery.innerHTML = "";
-    const keys = Object.keys(BATTERIES).filter(function (k) { return BATTERIES[k].size === mech.size; });
-    keys.forEach(function (k) {
-      const bat = BATTERIES[k];
-      const opt = document.createElement("option");
-      opt.value = k;
-      opt.textContent = bat.name + " (" + bat.size + ")";
-      elBattery.appendChild(opt);
+  function syncBats() {
+    const mech = MECHS[$("mech").value];
+    const prev = $("battery").value;
+    $("battery").innerHTML = "";
+    const list = Object.keys(BATS).filter(k => BATS[k].size === mech.size);
+    list.forEach(k => {
+      const b = BATS[k];
+      const o = document.createElement("option");
+      o.value = k;
+      o.textContent = `${b.name} (${b.size}, ${b.mah}mAh)`;
+      $("battery").appendChild(o);
     });
-    if (keys.indexOf(prev) !== -1) elBattery.value = prev;
+    if (list.includes(prev)) $("battery").value = prev;
   }
 
-  function calculate() {
-    const vOpen = parseFloat(elVoltage.value);
-    const bat = BATTERIES[elBattery.value] || BATTERIES.eve50pl;
-    const mech = MECHS[elMech.value] || MECHS.bane;
-    const rMechTotal = mech.ir + parseFloat(elTubeMat.value) + parseFloat(elContacts.value);
-    const driftFactor = parseFloat(elHeatDrift.value);
+  function run() {
+    const v0 = +$("voltage").value;
+    const bat = BATS[$("battery").value] || BATS.eve50pl;
+    const mech = MECHS[$("mech").value] || MECHS.bane;
+    const rMech = mech.ir + +$("tube").value + +$("contacts").value;
+    const puffSec = +$("puffSec").value;
+    let rCoil = +$("res").value;
+    if (isNaN(rCoil) || rCoil <= 0) rCoil = 0.01;
 
-    let rCoilCold = parseFloat(elResistance.value);
-    if (isNaN(rCoilCold) || rCoilCold <= 0) rCoilCold = 0.01;
+    $("mechHint").textContent = `Мех: ${(rMech * 1000).toFixed(1)} мОм (${mech.size})`;
+    $("batHint").textContent = `АКБ: ≤${(bat.ir * 1000).toFixed(1)} мОм | ${bat.mah} мАч | CDR ${bat.cdr}А | Pulse ${bat.pulse}А` + (bat.note ? ` (${bat.note})` : "");
 
-    document.getElementById("mechHint").textContent = "Формат: " + mech.size + " | Итоговое сопрот. меха: " + (rMechTotal * 1000).toFixed(1) + " мОм";
-    document.getElementById("batteryHint").textContent = "Формат: " + bat.size + " | Внутр. сопрот: " + (bat.ir * 1000).toFixed(1) + " мОм | CDR: " + bat.cdr + " А | Pulse: " + bat.pulse + " А";
+    const rTot = rCoil + bat.ir + rMech;
+    const i = v0 / rTot;
+    const sagBat = i * bat.ir;
+    const sagMech = i * rMech;
+    const sagTot = sagBat + sagMech;
+    const vLoad = v0 - sagTot;
+    const p = vLoad * i;
+    const eff = (rCoil / rTot) * 100;
 
-    const rTotalCold = rCoilCold + bat.ir + rMechTotal;
-    const current = vOpen / rTotalCold;
-    const batSag = current * bat.ir;
-    const mechSag = current * rMechTotal;
-    const totalSag = batSag + mechSag;
-    const vLoad = vOpen - totalSag;
-    const powerStart = vLoad * current;
-    const efficiency = (rCoilCold / rTotalCold) * 100;
+    const avgCurrent = Math.max(1, i * 0.82);
+    const usableMah = Math.max(200, bat.mah * 0.78);
+    const totalSec = (usableMah / 1000 / avgCurrent) * 3600;
+    const puffs = Math.max(1, Math.round(totalSec / puffSec));
 
-    const rCoilHot = rCoilCold * driftFactor;
-    const currentHot = vOpen / (rCoilHot + bat.ir + rMechTotal);
-    const powerHot = (vOpen - currentHot * (bat.ir + rMechTotal)) * currentHot;
+    const minPulse = Math.max(0.005, (v0 / bat.pulse) - bat.ir - rMech);
+    const minCdr = Math.max(0.005, (v0 / bat.cdr) - bat.ir - rMech);
 
-    const minCoilPulse = Math.max(0.005, (vOpen / bat.pulse) - bat.ir - rMechTotal);
-    const minCoilCdr = Math.max(0.005, (vOpen / bat.cdr) - bat.ir - rMechTotal);
+    $("outP").textContent = p.toFixed(1) + " Вт";
+    $("outSub").textContent = `Теплопотери в цепи: ${(i * i * (bat.ir + rMech)).toFixed(1)} Вт`;
+    $("outEff").textContent = eff.toFixed(1) + " %";
+    $("outI").textContent = i.toFixed(1) + " А";
+    $("outV").textContent = vLoad.toFixed(2) + " В";
+    $("outSag").textContent = "-" + sagTot.toFixed(2) + " В";
+    $("outSplit").textContent = `-${sagBat.toFixed(2)} / -${sagMech.toFixed(2)} В`;
+    $("outPuffs").textContent = `~${puffs} затяжек (${puffSec}с)`;
+    $("outMin").textContent = `${minPulse.toFixed(3)} / ${minCdr.toFixed(3)} Ом`;
 
-    document.getElementById("outPower").textContent = powerStart.toFixed(1) + " Вт";
-    document.getElementById("outHotPower").textContent = driftFactor > 1 ? "В затяжке (SS316L при нагреве ~" + rCoilHot.toFixed(3) + " Ом): " + powerHot.toFixed(1) + " Вт" : "";
-    document.getElementById("outEfficiency").textContent = efficiency.toFixed(1) + " %";
-    document.getElementById("outCurrent").textContent = current.toFixed(1) + " А";
-    document.getElementById("outLoadVolt").textContent = vLoad.toFixed(2) + " В";
-    document.getElementById("outTotalSag").textContent = "-" + totalSag.toFixed(2) + " В";
-    document.getElementById("outBatSag").textContent = "-" + batSag.toFixed(2) + " В";
-    document.getElementById("outMechSag").textContent = "-" + mechSag.toFixed(2) + " В";
-    document.getElementById("outMinPulse").textContent = minCoilPulse.toFixed(3) + " Ом";
-    document.getElementById("outMinCdr").textContent = minCoilCdr.toFixed(3) + " Ом";
-
-    if (current > bat.pulse) {
-      alertBox.style.display = "block";
-      alertBox.className = "alert";
-      alertBox.innerHTML = "<strong>ОПАСНО: АКБ НЕ ВЫВОЗИТ ДАЖЕ В ИМПУЛЬСЕ!</strong>Пиковый ток " + current.toFixed(1) + " А превышает импульсный предел " + bat.name + " (" + bat.pulse + " А). Минимальное безопасное сопротивление в импульсе: <b>" + minCoilPulse.toFixed(3) + " Ом</b>.";
-    } else if (current > bat.cdr) {
-      alertBox.style.display = "block";
-      alertBox.className = "alert warning";
-      alertBox.innerHTML = "<strong>Внимание: работа в импульсном режиме</strong>Ток " + current.toFixed(1) + " А выше постоянного CDR (" + bat.cdr + " А), но укладывается в импульс (" + bat.pulse + " А). Не зажимайте кнопку надолго. Для постоянного режима нужно от <b>" + minCoilCdr.toFixed(3) + " Ом</b>.";
+    const al = $("alert");
+    if (i > bat.pulse) {
+      al.style.display = "block";
+      al.className = "alert";
+      al.innerHTML = `<b>ОПАСНО: АКБ НЕ ВЫВОЗИТ ДАЖЕ В ИМПУЛЬСЕ!</b> Ток ${i.toFixed(1)} А выше лимита ${bat.name} (${bat.pulse} А). Мин. сопрот в импульсе: <b>${minPulse.toFixed(3)} Ом</b>.`;
+    } else if (i > bat.cdr) {
+      al.style.display = "block";
+      al.className = "alert warn";
+      al.innerHTML = `<b>Импульсный режим:</b> ток ${i.toFixed(1)} А выше CDR (${bat.cdr} А). Для постоянного режима нужно от <b>${minCdr.toFixed(3)} Ом</b>.`;
     } else {
-      alertBox.style.display = "none";
+      al.style.display = "none";
     }
   }
 
-  elMech.addEventListener("change", function () { updateBatteryOptions(); calculate(); });
-  [elVoltage, elContacts, elTubeMat, elBattery, elHeatDrift].forEach(function (el) { el.addEventListener("change", calculate); });
-  elResistance.addEventListener("input", calculate);
+  $("applyBtn").addEventListener("click", () => { $("res").value = calcR.toFixed(3); run(); });
+  $("mech").addEventListener("change", () => { syncBats(); run(); });
+  ["voltage","contacts","tube","battery","puffSec"].forEach(id => $(id).addEventListener("change", run));
+  ["coilStyle","coilCount","coreMat","wrapMat","coreCount","coreDiam","ribbonCount","ribbonSize","wrapType","innerDiam","wraps"].forEach(id => $(id).addEventListener("change", calcCoil));
+  $("res").addEventListener("input", run);
 
-  updateBatteryOptions();
-  calculateCoil();
-  calculate();
+  syncBats();
+  calcCoil();
+  run();
 });
 </script>
+</div>
 </body>
 </html>
