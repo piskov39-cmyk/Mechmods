@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mech Mod Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0b1120;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-size: 15px;
+      outline: none;
+    }
+
+    select {
+      appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    select:focus, input[type="number"]:focus {
+      border-color: #38bdf8;
+    }
+
+    .arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #38bdf8;
+      font-size: 12px;
+    }
+
+    .specs-hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .alert {
+      display: none;
+      background-color: rgba(239, 68, 68, 0.12);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    .alert.warning {
+      background-color: rgba(245, 158, 11, 0.12);
+      border-color: #f59e0b;
+      color: #fcd34d;
+    }
+
+    .alert strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .results {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 20px;
+    }
+
+    .main-power {
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 14px;
+    }
+
+    .main-power span {
+      display: block;
+      font-size: 12px;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .main-power strong {
+      font-size: 34px;
+      color: #38bdf8;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row span:first-child {
+      color: #94a3b8;
+    }
+
+    .row span:last-child {
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>MECH LAB</h1>
+  <div class="subtitle">Расчет мощности и просадок мехмода</div>
+
+  <!-- 1. Заряд АКБ -->
+  <div class="form-group">
+    <label for="voltage">Заряд АКБ (В)</label>
+    <div class="select-wrap">
+      <select id="voltage">
+        <option value="4.20" selected>4.20 В (100%)</option>
+        <option value="4.15">4.15 В (95%)</option>
+        <option value="4.10">4.10 В (90%)</option>
+        <option value="4.00">4.00 В (80%)</option>
+        <option value="3.90">3.90 В (65%)</option>
+        <option value="3.80">3.80 В (50%)</option>
+        <option value="3.70">3.70 В (35% — номинал)</option>
+        <option value="3.60">3.60 В (20%)</option>
+        <option value="3.50">3.50 В (10%)</option>
+        <option value="3.40">3.40 В (пора на зарядку)</option>
+      </select>
+      <span class="arrow">▼</span>
+    </div>
+  </div>
+
+  <!-- 2. Модель АКБ -->
+  <div class="form-group">
+    <label for="battery">Модель АКБ (по даташиту)</label>
+    <div class="select-wrap">
+      <select id="battery">
+        <option value="eve50pl" selected>EVE 50PL Tabless</option>
+        <option value="jp30">Ampace JP30 Tabless</option>
+        <option value="p30b">Molicel P30B</option>
+        <option value="vtc5a">Sony / Murata VTC5A</option>
+      </select>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="specs-hint" id="batteryHint"></div>
+  </div>
+
+  <!-- 3. Модель мехмода -->
+  <div class="form-group">
+    <label for="mech">Модель мехмода</label>
+    <div class="select-wrap">
+      <select id="mech">
+        <option value="getlow" selected>GetLowMods v1</option>
+        <option value="elthunder">El Thunder</option>
+        <option value="bane">Bane</option>
+        <option value="goon">Goon</option>
+        <option value="vgod">VGOD</option>
+      </select>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="specs-hint" id="mechHint"></div>
+  </div>
+
+  <!-- 4. Сопротивление намотки -->
+  <div class="form-group">
+    <label for="resistance">Сопротивление намотки (Ом)</label>
+    <input type="number" id="resistance" value="0.08" min="0.01" max="3.00" step="0.01">
+  </div>
+
+  <!-- Предупреждение о перегрузке -->
+  <div class="alert" id="alertBox"></div>
+
+  <!-- Результаты -->
+  <div class="results">
+    <div class="main-power">
+      <span>Реальная мощность на спиралях</span>
+      <strong id="outPower">0.0 Вт</strong>
+    </div>
+    <div class="row">
+      <span>Ток в цепи:</span>
+      <span id="outCurrent">0.0 А</span>
+    </div>
+    <div class="row">
+      <span>Вольтаж на спиралях (под нагрузкой):</span>
+      <span id="outLoadVolt">0.00 В</span>
+    </div>
+    <div class="row">
+      <span>Общая просадка:</span>
+      <span id="outTotalSag">0.00 В</span>
+    </div>
+    <div class="row">
+      <span>Просадка на АКБ:</span>
+      <span id="outBatSag">0.00 В</span>
+    </div>
+    <div class="row">
+      <span>Просадка на мехмоде:</span>
+      <span id="outMechSag">0.00 В</span>
+    </div>
+    <div class="row">
+      <span>Мин. сопрот (импульс АКБ):</span>
+      <span id="outMinPulse">0.000 Ом</span>
+    </div>
+    <div class="row">
+      <span>Мин. сопрот (постоянный CDR):</span>
+      <span id="outMinCdr">0.000 Ом</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // База данных АКБ (сопротивление в Омах, токи в Амперах)
+  const BATTERIES = {
+    eve50pl: {
+      name: "EVE 50PL Tabless",
+      ir: 0.0025, // 2.5 мОм
+      cdr: 50,
+      pulse: 180
+    },
+    jp30: {
+      name: "Ampace JP30 Tabless",
+      ir: 0.0040, // 4.0 мОм
+      cdr: 36,
+      pulse: 140
+    },
+    p30b: {
+      name: "Molicel P30B",
+      ir: 0.0085, // 8.5 мОм
+      cdr: 30,
+      pulse: 52
+    },
+    vtc5a: {
+      name: "Sony / Murata VTC5A",
+      ir: 0.0125, // 12.5 мОм
+      cdr: 25,
+      pulse: 45
+    }
+  };
+
+  // База данных мехмодов (внутреннее сопротивление корпуса и кнопки в Омах)
+  const MECHS = {
+    getlow: { name: "GetLowMods v1", ir: 0.0035 },    // 3.5 мОм
+    elthunder: { name: "El Thunder", ir: 0.0040 },    // 4.0 мОм
+    bane: { name: "Bane", ir: 0.0045 },               // 4.5 мОм
+    goon: { name: "Goon", ir: 0.0050 },               // 5.0 мОм
+    vgod: { name: "VGOD", ir: 0.0055 }                // 5.5 мОм
+  };
+
+  const elVoltage = document.getElementById("voltage");
+  const elBattery = document.getElementById("battery");
+  const elMech = document.getElementById("mech");
+  const elResistance = document.getElementById("resistance");
+  const alertBox = document.getElementById("alertBox");
+
+  function calculate() {
+    const vOpen = parseFloat(elVoltage.value);
+    const bat = BATTERIES[elBattery.value];
+    const mech = MECHS[elMech.value];
+    let rCoil = parseFloat(elResistance.value);
+
+    if (isNaN(rCoil) || rCoil <= 0) rCoil = 0.01;
+
+    // Подсказки под селектами
+    document.getElementById("batteryHint").textContent =
+      `Внутр. сопрот: ${(bat.ir * 1000).toFixed(1)} мОм | CDR: ${bat.cdr} А | Pulse: ${bat.pulse} А`;
+    document.getElementById("mechHint").textContent =
+      `Сопротивление корпуса/кнопки: ${(mech.ir * 1000).toFixed(1)} мОм`;
+
+    // Полное сопротивление цепи: R_общ = R_спирали + R_акб + R_меха
+    const rTotal = rCoil + bat.ir + mech.ir;
+
+    // Сила тока: I = U / R_общ
+    const current = vOpen / rTotal;
+
+    // Просадки напряжения на каждом участке: dU = I * R
+    const batSag = current * bat.ir;
+    const mechSag = current * mech.ir;
+    const totalSag = batSag + mechSag;
+
+    // Реальное напряжение на спиралях под нагрузкой
+    const vLoad = vOpen - totalSag;
+
+    // Реальная мощность на спиралях: P = U_нагр * I
+    const power = vLoad * current;
+
+    // Минимально допустимое сопротивление намотки для выбранного заряда и мехмода:
+    // I_max = U / (R_coil_min + R_bat + R_mech)  =>  R_coil_min = (U / I_max) - R_bat - R_mech
+    const minCoilPulse = Math.max(0.005, (vOpen / bat.pulse) - bat.ir - mech.ir);
+    const minCoilCdr = Math.max(0.005, (vOpen / bat.cdr) - bat.ir - mech.ir);
+
+    // Вывод значений
+    document.getElementById("outPower").textContent = `${power.toFixed(1)} Вт`;
+    document.getElementById("outCurrent").textContent = `${current.toFixed(1)} А`;
+    document.getElementById("outLoadVolt").textContent = `${vLoad.toFixed(2)} В`;
+    document.getElementById("outTotalSag").textContent = `-${totalSag.toFixed(2)} В`;
+    document.getElementById("outBatSag").textContent = `-${batSag.toFixed(2)} В`;
+    document.getElementById("outMechSag").textContent = `-${mechSag.toFixed(2)} В`;
+    document.getElementById("outMinPulse").textContent = `${minCoilPulse.toFixed(3)} Ом`;
+    document.getElementById("outMinCdr").textContent = `${minCoilCdr.toFixed(3)} Ом`;
+
+    // Проверка безопасности АКБ
+    if (current > bat.pulse) {
+      alertBox.style.display = "block";
+      alertBox.className = "alert";
+      alertBox.innerHTML = `
+        <strong>ОПАСНО: АКБ НЕ ВЫВОЗИТ ДАЖЕ В ИМПУЛЬСЕ!</strong>
+        Ток ${current.toFixed(1)} А превышает импульсный предел ${bat.name} (${bat.pulse} А).
+        Минимальное безопасное сопротивление в импульсе для текущего заряда: <b>${minCoilPulse.toFixed(3)} Ом</b>.
+      `;
+    } else if (current > bat.cdr) {
+      alertBox.style.display = "block";
+      alertBox.className = "alert warning";
+      alertBox.innerHTML = `
+        <strong>Внимание: работа в импульсном режиме</strong>
+        Ток ${current.toFixed(1)} А выше постоянного CDR (${bat.cdr} А), но укладывается в импульс (${bat.pulse} А). Не зажимайте кнопку надолго. Для постоянного режима нужно от <b>${minCoilCdr.toFixed(3)} Ом</b>.
+      `;
+    } else {
+      alertBox.style.display = "none";
+    }
+  }
+
+  elVoltage.addEventListener("change", calculate);
+  elBattery.addEventListener("change", calculate);
+  elMech.addEventListener("change", calculate);
+  elResistance.addEventListener("input", calculate);
+
+  calculate();
+</script>
+
+</body>
+</html>
